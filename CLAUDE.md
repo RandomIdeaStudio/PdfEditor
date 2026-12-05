@@ -50,7 +50,9 @@ This repository is an application (not a Godot game): it follows the Python + Py
 - The player-facing name is **PDF Editor** (locales, About, Installed apps, `ProductName` in `assets/version_info.txt`, website). The repository, executable, install folder `%LOCALAPPDATA%\PdfEditor`, registry keys and `APP_NAME` stay `PdfEditor`.
 
 ## Key Commands
-- Run all tests: `.\scripts\test.ps1`
+- Run all tests: `.\scripts\test.ps1` (Linux/cloud: `scripts/test.sh`; includes the style check and the CLAUDE.md size warning)
+- Check style: `.\scripts\check-style.ps1` (ruff 0.17.6, config in `ruff.toml`; disabled rules are listed in `docs/TECH_DEBT.md`)
+- Fix formatting: `.\scripts\format.ps1`
 - Build single distributable installer: `.\scripts\build.ps1` (reads `VERSION` from `src/pdf_editor/__init__.py`, fails if `assets/version_info.txt` differs; outputs `dist\PdfEditor_Setup_v<version>.exe` and `.sha256`, never committed to git)
 - Run app in dev mode: `python run_app.py`
 
