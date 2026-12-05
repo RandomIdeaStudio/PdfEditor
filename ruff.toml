@@ -1,0 +1,13 @@
+# Python style: ruff 0.17.6 (studio spec 2026-12-05). Check: scripts/check-style.ps1, fix: scripts/format.ps1.
+line-length = 100  # = max_line_length for *.py in .editorconfig
+target-version = "py312"
+force-exclude = true  # excluded files stay excluded even when passed by name
+
+extend-exclude = [
+  "build/",
+  "dist/",
+  ".venv/",
+]
+
+[lint]
+extend-select = ["I", "UP", "B"]
