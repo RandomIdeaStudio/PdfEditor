@@ -184,9 +184,7 @@ def compress_pdf(
                 raw_size = len(img_file.data) if getattr(img_file, "data", None) else 0
                 orig_size = pil_img.size
 
-                candidate_img, use_jpeg = _prepare_resized_image(
-                    pil_img, max_w, max_h, preset
-                )
+                candidate_img, use_jpeg = _prepare_resized_image(pil_img, max_w, max_h, preset)
 
                 if use_jpeg:
                     est_size = _estimate_jpeg_size(candidate_img, preset.jpeg_quality)

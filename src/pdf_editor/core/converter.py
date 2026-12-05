@@ -32,9 +32,7 @@ WORD_EXTENSIONS: tuple[str, ...] = (".docx", ".doc", ".rtf", ".odt")
 EXCEL_EXTENSIONS: tuple[str, ...] = (".xlsx", ".xls", ".ods")
 POWERPOINT_EXTENSIONS: tuple[str, ...] = (".pptx", ".ppt", ".odp")
 
-OFFICE_EXTENSIONS: tuple[str, ...] = (
-    WORD_EXTENSIONS + EXCEL_EXTENSIONS + POWERPOINT_EXTENSIONS
-)
+OFFICE_EXTENSIONS: tuple[str, ...] = WORD_EXTENSIONS + EXCEL_EXTENSIONS + POWERPOINT_EXTENSIONS
 
 CONVERTIBLE_EXTENSIONS: tuple[str, ...] = (
     IMAGE_EXTENSIONS + TEXT_EXTENSIONS + HTML_EXTENSIONS + OFFICE_EXTENSIONS
@@ -471,9 +469,7 @@ def convert_to_pdf(
     dst = Path(output_path).resolve() if output_path else build_converted_pdf_path(src)
     dst.parent.mkdir(parents=True, exist_ok=True)
 
-    fd, tmp_name = tempfile.mkstemp(
-        prefix=".pdfeditor_conv_", suffix=".pdf", dir=str(dst.parent)
-    )
+    fd, tmp_name = tempfile.mkstemp(prefix=".pdfeditor_conv_", suffix=".pdf", dir=str(dst.parent))
     os.close(fd)
     tmp_path = Path(tmp_name)
     tmp_path.unlink(missing_ok=True)

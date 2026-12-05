@@ -49,7 +49,9 @@ class SetupDialog(QDialog):
         status_layout.setSpacing(6)
 
         self._badge = QLabel()
-        self._badge.setStyleSheet("border: none; font-weight: 600; padding: 3px 8px; border-radius: 4px;")
+        self._badge.setStyleSheet(
+            "border: none; font-weight: 600; padding: 3px 8px; border-radius: 4px;"
+        )
         status_layout.addWidget(self._badge)
 
         self._detail = QLabel()
@@ -82,9 +84,7 @@ class SetupDialog(QDialog):
         feat_pdf.setStyleSheet("border: none; color: #1F2328;")
         feat_layout.addWidget(feat_pdf)
 
-        feat_other = QLabel(
-            t("setup.features.other", convert=t("context_menu.convert"))
-        )
+        feat_other = QLabel(t("setup.features.other", convert=t("context_menu.convert")))
         feat_other.setWordWrap(True)
         feat_other.setStyleSheet("border: none; color: #1F2328;")
         feat_layout.addWidget(feat_other)

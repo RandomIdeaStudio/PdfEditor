@@ -320,7 +320,12 @@ class PdfCanvasWidget(QWidget):
         if self._dragging:
             if self._tool == ToolKind.FREEHAND:
                 last = self._freehand_points[-1]
-                if math.hypot((pos[0] - last[0]) * self.width(), (pos[1] - last[1]) * self.height()) >= 2.5:
+                if (
+                    math.hypot(
+                        (pos[0] - last[0]) * self.width(), (pos[1] - last[1]) * self.height()
+                    )
+                    >= 2.5
+                ):
                     self._freehand_points.append(pos)
             else:
                 self._curr_norm = pos
@@ -493,9 +498,7 @@ class PdfCanvasWidget(QWidget):
 
         painter.setBrush(QBrush(color))
         painter.setPen(Qt.PenStyle.NoPen)
-        poly = QPolygonF(
-            [QPointF(x1, y1), QPointF(bx + px, by + py), QPointF(bx - px, by - py)]
-        )
+        poly = QPolygonF([QPointF(x1, y1), QPointF(bx + px, by + py), QPointF(bx - px, by - py)])
         painter.drawPolygon(poly)
 
     def _draw_freehand_points(
@@ -564,7 +567,9 @@ class PdfCanvasWidget(QWidget):
             return
 
         color = QColor(item.color)
-        pen = QPen(color, stroke, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin)
+        pen = QPen(
+            color, stroke, Qt.PenStyle.SolidLine, Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin
+        )
         painter.setPen(pen)
         painter.setBrush(QBrush(QColor(item.fill_color)) if item.filled else Qt.BrushStyle.NoBrush)
 
@@ -580,7 +585,9 @@ class PdfCanvasWidget(QWidget):
         elif item.kind == "line":
             painter.drawLine(QPointF(item.x0 * w, item.y0 * h), QPointF(item.x1 * w, item.y1 * h))
         elif item.kind == "arrow":
-            self._draw_arrow(painter, item.x0 * w, item.y0 * h, item.x1 * w, item.y1 * h, color, stroke)
+            self._draw_arrow(
+                painter, item.x0 * w, item.y0 * h, item.x1 * w, item.y1 * h, color, stroke
+            )
         elif item.kind == "text" and item.text:
             r = item.rect()
             box_w = r.width * w if r.width > 0.005 else max(50.0, w - r.x0 * w)
@@ -692,7 +699,9 @@ class PdfCanvasWidget(QWidget):
             self._draw_polygon_preview(painter)
 
         if self._tool == ToolKind.FREEHAND and self._freehand_points:
-            self._draw_freehand_points(painter, self._freehand_points, self._color, self._stroke_width)
+            self._draw_freehand_points(
+                painter, self._freehand_points, self._color, self._stroke_width
+            )
 
         if self._dragging and self._start_norm is not None and self._curr_norm is not None:
             x0, y0 = self._start_norm
@@ -711,7 +720,12 @@ class PdfCanvasWidget(QWidget):
                         r.height * self.height(),
                     )
                 )
-            elif self._tool not in (ToolKind.PAN, ToolKind.SELECT, ToolKind.POLYGON, ToolKind.FREEHAND):
+            elif self._tool not in (
+                ToolKind.PAN,
+                ToolKind.SELECT,
+                ToolKind.POLYGON,
+                ToolKind.FREEHAND,
+            ):
                 preview = AnnotationItem(
                     kind=self._tool.value,  # type: ignore[arg-type]
                     x0=x0,
@@ -719,7 +733,9 @@ class PdfCanvasWidget(QWidget):
                     x1=x1,
                     y1=y1,
                     color=self._color,
-                    filled=self._filled if self._tool in (ToolKind.RECT, ToolKind.ELLIPSE) else False,
+                    filled=self._filled
+                    if self._tool in (ToolKind.RECT, ToolKind.ELLIPSE)
+                    else False,
                     fill_color=self._fill_color,
                     stroke_width=self._stroke_width,
                 )

@@ -429,7 +429,9 @@ class MainWindow(QMainWindow):
 
         self._btn_underline = QPushButton()
         self._btn_underline.setCheckable(True)
-        self._btn_underline.setStyleSheet(toggle_style + "QPushButton { text-decoration: underline; }")
+        self._btn_underline.setStyleSheet(
+            toggle_style + "QPushButton { text-decoration: underline; }"
+        )
         self._btn_underline.toggled.connect(self._sync_all_canvases_settings)
         style_row.addWidget(self._btn_underline)
         style_row.addStretch()
@@ -771,7 +773,11 @@ class MainWindow(QMainWindow):
     def _update_page_indicator(self) -> None:
         if self._doc.is_open:
             self._page_lbl.setText(
-                t("toolbar.page_indicator", current=self._page_index + 1, total=self._doc.page_count)
+                t(
+                    "toolbar.page_indicator",
+                    current=self._page_index + 1,
+                    total=self._doc.page_count,
+                )
             )
         else:
             self._page_lbl.setText(t("toolbar.no_document"))
@@ -862,9 +868,7 @@ class MainWindow(QMainWindow):
         canvas.annotation_deleted.connect(
             lambda a_idx, idx=page_idx: self._on_annotation_deleted(idx, a_idx)
         )
-        canvas.crop_selected.connect(
-            lambda rect, idx=page_idx: self._on_crop_selected(idx, rect)
-        )
+        canvas.crop_selected.connect(lambda rect, idx=page_idx: self._on_crop_selected(idx, rect))
         canvas.zoom_requested.connect(self._on_zoom_factor)
         canvas.pan_requested.connect(self._on_pan_delta)
         canvas.status_hint.connect(lambda msg: self.statusBar().showMessage(msg))
@@ -981,7 +985,11 @@ class MainWindow(QMainWindow):
             if path.suffix.lower() != ".pdf" and is_convertible(path):
                 res = convert_to_pdf(path)
                 self.statusBar().showMessage(
-                    t("status.converted", filename=res.output_path.name, size=format_size(res.output_bytes))
+                    t(
+                        "status.converted",
+                        filename=res.output_path.name,
+                        size=format_size(res.output_bytes),
+                    )
                 )
                 path = res.output_path
 
@@ -1131,9 +1139,7 @@ class MainWindow(QMainWindow):
         self._update_color_button_style(self._fill_color_btn, self._fill_color)
 
     def _on_pick_fill_color(self) -> None:
-        chosen = QColorDialog.getColor(
-            QColor(self._fill_color), self, t("dialog.fill_color.title")
-        )
+        chosen = QColorDialog.getColor(QColor(self._fill_color), self, t("dialog.fill_color.title"))
         if chosen.isValid():
             self._fill_color = chosen.name()
             self._sync_all_canvases_settings()
@@ -1246,7 +1252,11 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(self, t("error.title"), t("error.generic", detail=str(exc)))
 
     def _on_extract_pages(self) -> None:
-        if not self._doc.is_open or self._doc.path is None or not self._ensure_saved_before_page_op():
+        if (
+            not self._doc.is_open
+            or self._doc.path is None
+            or not self._ensure_saved_before_page_op()
+        ):
             return
         spec, ok = QInputDialog.getText(
             self,

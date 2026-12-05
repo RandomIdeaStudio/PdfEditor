@@ -86,7 +86,9 @@ class _FloatingToast(QWidget):
         layout.setSpacing(6)
 
         self.title_lbl = QLabel(initial_title)
-        self.title_lbl.setStyleSheet("border: none; font-size: 13px; font-weight: 700; color: #1F2328;")
+        self.title_lbl.setStyleSheet(
+            "border: none; font-size: 13px; font-weight: 700; color: #1F2328;"
+        )
         layout.addWidget(self.title_lbl)
 
         self.detail_lbl = QLabel(initial_detail)
@@ -115,7 +117,9 @@ class _FloatingToast(QWidget):
     def show_success(self, title: str, detail: str, timeout_ms: int = 5500) -> None:
         self.bar.hide()
         self.title_lbl.setText(f"{title} ✓")
-        self.title_lbl.setStyleSheet("border: none; font-size: 13px; font-weight: 700; color: #1A7F37;")
+        self.title_lbl.setStyleSheet(
+            "border: none; font-size: 13px; font-weight: 700; color: #1A7F37;"
+        )
         self.detail_lbl.setText(detail)
         QTimer.singleShot(timeout_ms, self.close)
 
@@ -123,7 +127,9 @@ class _FloatingToast(QWidget):
         self.exit_code = 1
         self.bar.hide()
         self.title_lbl.setText(t("toast.error_title"))
-        self.title_lbl.setStyleSheet("border: none; font-size: 13px; font-weight: 700; color: #D1242F;")
+        self.title_lbl.setStyleSheet(
+            "border: none; font-size: 13px; font-weight: 700; color: #D1242F;"
+        )
         self.detail_lbl.setText(detail)
         QTimer.singleShot(timeout_ms, self.close)
 
