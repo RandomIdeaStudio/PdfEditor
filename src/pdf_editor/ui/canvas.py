@@ -298,8 +298,8 @@ class PdfCanvasWidget(QWidget):
 
         if self._panning and self._last_pan_global is not None:
             curr_global = event.globalPosition()
-            dx = int(round(curr_global.x() - self._last_pan_global.x()))
-            dy = int(round(curr_global.y() - self._last_pan_global.y()))
+            dx = round(curr_global.x() - self._last_pan_global.x())
+            dy = round(curr_global.y() - self._last_pan_global.y())
             self._last_pan_global = curr_global
             if dx != 0 or dy != 0:
                 self.pan_requested.emit(dx, dy)
@@ -601,7 +601,7 @@ class PdfCanvasWidget(QWidget):
             painter.restore()
 
             font = QFont(item.font_family)
-            font.setPixelSize(max(10, int(round(item.font_size * self._zoom * 1.45))))
+            font.setPixelSize(max(10, round(item.font_size * self._zoom * 1.45)))
             font.setBold(item.bold)
             font.setItalic(item.italic)
             font.setUnderline(item.underline)

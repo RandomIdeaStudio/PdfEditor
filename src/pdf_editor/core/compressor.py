@@ -71,9 +71,7 @@ def build_output_path(input_path: Path, suffix: str = OUTPUT_SUFFIX) -> Path:
 def _has_transparency(img: Image.Image) -> bool:
     if img.mode in ("RGBA", "LA", "PA"):
         return True
-    if img.mode == "P" and "transparency" in img.info:
-        return True
-    return False
+    return img.mode == "P" and "transparency" in img.info
 
 
 def _compute_target_bounds(page, preset: CompressionPreset) -> tuple[int, int]:
@@ -83,8 +81,8 @@ def _compute_target_bounds(page, preset: CompressionPreset) -> tuple[int, int]:
     except Exception:
         return preset.max_long_edge, preset.max_long_edge
 
-    max_w = max(400, int(round((width_pt / 72.0) * preset.target_dpi)))
-    max_h = max(400, int(round((height_pt / 72.0) * preset.target_dpi)))
+    max_w = max(400, round((width_pt / 72.0) * preset.target_dpi))
+    max_h = max(400, round((height_pt / 72.0) * preset.target_dpi))
     cap = preset.max_long_edge * 2
     return min(max_w, cap), min(max_h, cap)
 
@@ -105,8 +103,8 @@ def _prepare_resized_image(
 
     resized = pil_img
     if scale < 0.98:
-        new_w = max(1, int(round(orig_w * scale)))
-        new_h = max(1, int(round(orig_h * scale)))
+        new_w = max(1, round(orig_w * scale))
+        new_h = max(1, round(orig_h * scale))
         resized = pil_img.resize((new_w, new_h), Image.Resampling.LANCZOS)
 
     if _has_transparency(resized) or resized.mode == "1":

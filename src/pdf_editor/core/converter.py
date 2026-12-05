@@ -179,6 +179,7 @@ def _convert_html_via_browser(html_path: Path, dst: Path) -> str:
             text=True,
             timeout=60,
             creationflags=_CREATE_NO_WINDOW,
+            check=False,
         )
         if not dst.exists() or dst.stat().st_size == 0:
             cmd[1] = "--headless"
@@ -188,6 +189,7 @@ def _convert_html_via_browser(html_path: Path, dst: Path) -> str:
                 text=True,
                 timeout=60,
                 creationflags=_CREATE_NO_WINDOW,
+                check=False,
             )
         if not dst.exists() or dst.stat().st_size == 0:
             raise RuntimeError("Headless browser failed to produce PDF.")

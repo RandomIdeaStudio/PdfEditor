@@ -11,3 +11,10 @@ extend-exclude = [
 
 [lint]
 extend-select = ["I", "UP", "B"]
+# Disabled until fixed; each one has an entry in docs/TECH_DEBT.md.
+ignore = [
+  "BLE001",  # blind `except Exception`: 37 deliberate fallbacks, narrowing each needs per-site review
+  "S110",    # try-except-pass: same fallbacks; logging them is a behaviour change
+  "S112",    # try-except-continue: same as S110
+  "UP042",   # ToolKind(str, Enum) -> StrEnum changes str()/format() output of the enum
+]

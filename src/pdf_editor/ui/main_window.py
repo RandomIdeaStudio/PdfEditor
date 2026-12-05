@@ -936,7 +936,7 @@ class MainWindow(QMainWindow):
             self._pages_layout.addWidget(canvas, alignment=Qt.AlignmentFlag.AlignHCenter)
             self._page_canvases.append(canvas)
 
-        self._ov_zoom_pct.setText(f"{int(round(self._zoom * 100))}%")
+        self._ov_zoom_pct.setText(f"{round(self._zoom * 100)}%")
         self._reposition_zoom_overlay()
         self._update_controls_state()
         if self._continuous_mode and self._page_index > 0:
@@ -1064,9 +1064,8 @@ class MainWindow(QMainWindow):
     def _on_downsize_current(self, preset_key: str) -> None:
         if not self._doc.is_open or self._doc.path is None:
             return
-        if self._session.is_dirty:
-            if not self._confirm_discard_unsaved():
-                return
+        if self._session.is_dirty and not self._confirm_discard_unsaved():
+            return
         try:
             res = compress_pdf(self._doc.path, preset_key=preset_key)
             self.statusBar().showMessage(
