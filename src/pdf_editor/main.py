@@ -74,6 +74,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _ensure_qt_app():
     from PySide6.QtWidgets import QApplication
+
     from .ui import load_app_icon
 
     app = QApplication.instance()
