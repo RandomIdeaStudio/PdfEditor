@@ -83,7 +83,7 @@ def _load_unicode_font(
     bold: bool = False,
     italic: bool = False,
 ) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    size = max(10, int(round(pixel_size)))
+    size = max(10, pixel_size)
     fonts_dir = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
 
     style_idx = (1 if bold else 0) + (2 if italic else 0)
@@ -172,15 +172,15 @@ def _draw_bounded_text(
 ) -> None:
     img_w, img_h = rgba.size
     r = item.rect()
-    box_x = int(round(r.x0 * img_w))
-    box_y = int(round(r.y0 * img_h))
-    box_w = max(40, int(round(r.width * img_w))) if r.width > 0.005 else max(40, img_w - box_x)
-    box_h = max(30, int(round(r.height * img_h))) if r.height > 0.005 else max(30, img_h - box_y)
+    box_x = round(r.x0 * img_w)
+    box_y = round(r.y0 * img_h)
+    box_w = max(40, round(r.width * img_w)) if r.width > 0.005 else max(40, img_w - box_x)
+    box_h = max(30, round(r.height * img_h)) if r.height > 0.005 else max(30, img_h - box_y)
 
     text_layer = Image.new("RGBA", (box_w, box_h), (0, 0, 0, 0))
     tdraw = ImageDraw.Draw(text_layer)
 
-    font_px = int(round(item.font_size * scale * 1.45))
+    font_px = round(item.font_size * scale * 1.45)
     font = _load_unicode_font(
         font_px,
         family=item.font_family,
@@ -192,8 +192,8 @@ def _draw_bounded_text(
 
     lines = _wrap_text_to_width(tdraw, item.text, font, box_w - 4)
     sample_bbox = tdraw.textbbox((0, 0), "AgČý", font=font)
-    line_h = max(font_px + 4, int(round((sample_bbox[3] - sample_bbox[1]) * 1.25)))
-    underline_thickness = max(1, int(round(font_px / 14.0)))
+    line_h = max(font_px + 4, round((sample_bbox[3] - sample_bbox[1]) * 1.25))
+    underline_thickness = max(1, round(font_px / 14.0))
 
     y = 2
     for line in lines:
@@ -217,10 +217,10 @@ def _draw_embedded_image(rgba: Image.Image, item: AnnotationItem) -> None:
         return
     img_w, img_h = rgba.size
     r = item.rect()
-    dst_x = int(round(r.x0 * img_w))
-    dst_y = int(round(r.y0 * img_h))
-    dst_w = max(8, int(round(r.width * img_w)))
-    dst_h = max(8, int(round(r.height * img_h)))
+    dst_x = round(r.x0 * img_w)
+    dst_y = round(r.y0 * img_h)
+    dst_w = max(8, round(r.width * img_w))
+    dst_h = max(8, round(r.height * img_h))
 
     with Image.open(src) as raw_img:
         stamp = ImageOps.exif_transpose(raw_img).convert("RGBA")
@@ -237,7 +237,7 @@ def _stamp_diagonal_watermark(
     rgba = base_image.convert("RGBA")
     w, h = rgba.size
     overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    font_px = max(36, int(round(min(w, h) * 0.11)))
+    font_px = max(36, round(min(w, h) * 0.11))
     font = _load_unicode_font(font_px, family="Arial", bold=True)
     r, g, b = _parse_rgb(color)
     alpha = max(15, min(200, opacity))
@@ -298,7 +298,7 @@ def composite_annotations_on_image(
             continue
         rgb = _parse_rgb(item.color)
         rgba_color = (rgb[0], rgb[1], rgb[2], 255)
-        stroke = max(1, int(round(item.stroke_width * scale)))
+        stroke = max(1, round(item.stroke_width * scale))
 
         fill_rgba: tuple[int, int, int, int] | None = None
         if item.filled:
@@ -356,10 +356,10 @@ def composite_annotations_on_image(
 
     if edits.crop is not None:
         c = edits.crop.normalized()
-        left = int(round(c.x0 * img_w))
-        top = int(round(c.y0 * img_h))
-        right = max(left + 1, int(round(c.x1 * img_w)))
-        bottom = max(top + 1, int(round(c.y1 * img_h)))
+        left = round(c.x0 * img_w)
+        top = round(c.y0 * img_h)
+        right = max(left + 1, round(c.x1 * img_w))
+        bottom = max(top + 1, round(c.y1 * img_h))
         rgb_out = rgb_out.crop((left, top, right, bottom))
 
     return rgb_out

@@ -321,9 +321,8 @@ class DocumentEditSession:
             and 0 <= entry.annotation_index < len(edits.annotations)
         ):
             edits.annotations[entry.annotation_index] = entry.annotation
-        elif (
-            entry.action == "delete_annotation"
-            and 0 <= entry.annotation_index < len(edits.annotations)
+        elif entry.action == "delete_annotation" and 0 <= entry.annotation_index < len(
+            edits.annotations
         ):
             edits.annotations.pop(entry.annotation_index)
         elif entry.action == "set_crop":

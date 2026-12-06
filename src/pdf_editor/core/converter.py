@@ -7,10 +7,10 @@ import os
 import shutil
 import subprocess
 import tempfile
+from collections.abc import Callable
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Callable
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
@@ -32,9 +32,7 @@ WORD_EXTENSIONS: tuple[str, ...] = (".docx", ".doc", ".rtf", ".odt")
 EXCEL_EXTENSIONS: tuple[str, ...] = (".xlsx", ".xls", ".ods")
 POWERPOINT_EXTENSIONS: tuple[str, ...] = (".pptx", ".ppt", ".odp")
 
-OFFICE_EXTENSIONS: tuple[str, ...] = (
-    WORD_EXTENSIONS + EXCEL_EXTENSIONS + POWERPOINT_EXTENSIONS
-)
+OFFICE_EXTENSIONS: tuple[str, ...] = WORD_EXTENSIONS + EXCEL_EXTENSIONS + POWERPOINT_EXTENSIONS
 
 CONVERTIBLE_EXTENSIONS: tuple[str, ...] = (
     IMAGE_EXTENSIONS + TEXT_EXTENSIONS + HTML_EXTENSIONS + OFFICE_EXTENSIONS
@@ -181,6 +179,7 @@ def _convert_html_via_browser(html_path: Path, dst: Path) -> str:
             text=True,
             timeout=60,
             creationflags=_CREATE_NO_WINDOW,
+            check=False,
         )
         if not dst.exists() or dst.stat().st_size == 0:
             cmd[1] = "--headless"
@@ -190,6 +189,7 @@ def _convert_html_via_browser(html_path: Path, dst: Path) -> str:
                 text=True,
                 timeout=60,
                 creationflags=_CREATE_NO_WINDOW,
+                check=False,
             )
         if not dst.exists() or dst.stat().st_size == 0:
             raise RuntimeError("Headless browser failed to produce PDF.")
@@ -471,9 +471,7 @@ def convert_to_pdf(
     dst = Path(output_path).resolve() if output_path else build_converted_pdf_path(src)
     dst.parent.mkdir(parents=True, exist_ok=True)
 
-    fd, tmp_name = tempfile.mkstemp(
-        prefix=".pdfeditor_conv_", suffix=".pdf", dir=str(dst.parent)
-    )
+    fd, tmp_name = tempfile.mkstemp(prefix=".pdfeditor_conv_", suffix=".pdf", dir=str(dst.parent))
     os.close(fd)
     tmp_path = Path(tmp_name)
     tmp_path.unlink(missing_ok=True)

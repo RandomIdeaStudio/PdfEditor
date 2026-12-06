@@ -74,6 +74,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _ensure_qt_app():
     from PySide6.QtWidgets import QApplication
+
     from .ui import load_app_icon
 
     app = QApplication.instance()
@@ -180,14 +181,8 @@ def main(argv: list[str] | None = None) -> int:
 
     # Dedicated setup mode, or first-run of a distributed Setup executable
     exe_name = Path(sys.executable).name.lower() if is_frozen() else ""
-    first_run_setup = (
-        args.setup
-        or (
-            not args.file
-            and is_frozen()
-            and "setup" in exe_name
-            and not get_install_status().installed
-        )
+    first_run_setup = args.setup or (
+        not args.file and is_frozen() and "setup" in exe_name and not get_install_status().installed
     )
     if first_run_setup:
         from .ui.setup_dialog import SetupDialog

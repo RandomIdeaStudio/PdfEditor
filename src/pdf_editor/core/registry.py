@@ -197,9 +197,7 @@ def uninstall_app() -> bool:
     install_dir = get_install_dir()
     if install_dir.exists():
         current_exe = Path(sys.executable).resolve()
-        running_from_install_dir = is_frozen() and (
-            install_dir.resolve() in current_exe.parents
-        )
+        running_from_install_dir = is_frozen() and (install_dir.resolve() in current_exe.parents)
         if running_from_install_dir:
             cleanup_cmd = f'ping 127.0.0.1 -n 3 > nul & rmdir /s /q "{install_dir}"'
             creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)

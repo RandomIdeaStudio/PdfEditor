@@ -6,7 +6,7 @@ import re
 import string
 from pathlib import Path
 
-from pdf_editor.core.i18n import LocalizationManager, SUPPORTED_LANGUAGES
+from pdf_editor.core.i18n import SUPPORTED_LANGUAGES, LocalizationManager
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = PROJECT_ROOT / "src" / "pdf_editor"
